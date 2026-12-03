@@ -10,6 +10,7 @@ on:
       - .github/workflows/qa-cicd.yml
       - '.gitleaks.toml'
       - 'sonar-project.properties'
+      - 'Dockerfile'
   workflow_dispatch:
   
 permissions:
