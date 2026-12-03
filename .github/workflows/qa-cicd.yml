@@ -453,14 +453,14 @@ jobs:
         run: trivy convert --format table --severity HIGH,CRITICAL --exit-code 1 "$RUNNER_TEMP/image-trivy-report.json"
 
       - name: Log in to Docker Hub
-        if: github.event_name == 'push' && github.ref == 'refs/heads/qa'
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/qa'
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Push the scanned image
-        if: github.event_name == 'push' && github.ref == 'refs/heads/qa'
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/qa'
         run: |
           docker push "$IMAGE:$GITHUB_SHA"
           docker tag "$IMAGE:$GITHUB_SHA" "$IMAGE:latest"
@@ -469,7 +469,7 @@ jobs:
   update-qa-manifest:
     name: Update QA Manifest
     needs: docker
-    if: github.event_name == 'push' && github.ref == 'refs/heads/qa'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/qa'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
