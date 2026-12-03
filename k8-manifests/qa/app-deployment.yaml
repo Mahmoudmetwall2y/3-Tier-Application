@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: nodejs-app
-        image: devopsshack/nodejs-app:008c8c568c31daef8d1825235638d292f50607b6
+        image: mahmoudmetwall2y/nodejs-app:008c8c568c31daef8d1825235638d292f50607b6
         ports:
         - containerPort: 5000
         env:
